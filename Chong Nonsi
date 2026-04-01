@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>เที่ยงนี้กินอะไรดี 🍽️</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   PANTONE 2026 · WHITE CLOUD PALETTE
+   Warm whites · Sage · Dusty rose · Muted sky
+═══════════════════════════════════════════ */
+:root{
+  --bg:      #F6F3EE;
+  --bg2:     #EDE8DF;
+  --surface: #FFFFFF;
+  --bd:      #E2DBD0;
+  --bd2:     #EDE8E0;
+  --t1:      #1A1714;
+  --t2:      #6B6056;
+  --t3:      #A89E94;
+  --taupe:   #B5A090;
+  --sage:    #7FA880;
+  --rose:    #C4908A;
+  --sky:     #7FAABE;
+  --cream:   #D4BC9A;
+  --gold:    #C09040;
+  --star:    #E8A020;
+  --ok:      #5A9468;
+  --cl:      #B85050;
+  --r:16px; --r-sm:10px;
+  --sh-s: 0 1px 3px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
+  --sh-m: 0 2px 8px rgba(0,0,0,.05),0 8px 28px rgba(0,0,0,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sarabun',sans-serif;
+  background:var(--bg);color:var(--t1);
+  min-height:100vh;padding:20px 14px 60px;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse at 5% 5%,  rgba(127,168,128,.13) 0%,transparent 42%),
+    radial-gradient(ellipse at 95% 12%, rgba(127,170,190,.11) 0%,transparent 40%),
+    radial-gradient(ellipse at 50% 98%, rgba(196,144,138,.09) 0%,transparent 45%),
+    var(--bg);
+}
+.wrap{max-width:620px;margin:0 auto}
+
+/* ─── HEADER ─── */
+.hdr{text-align:center;padding:26px 0 20px}
+.hdr-loc{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface);border:1px solid var(--bd);
+  border-radius:20px;padding:5px 14px;
+  font-size:.68rem;font-weight:700;color:var(--t2);
+  letter-spacing:.8px;text-transform:uppercase;
+  box-shadow:var(--sh-s);margin-bottom:12px
+}
+.loc-dot{width:6px;height:6px;background:var(--ok);border-radius:50%;animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hdr h1{font-size:1.95rem;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+.hdr h1 em{
+  font-style:normal;
+  background:linear-gradient(130deg,var(--taupe),var(--sage),var(--sky));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.hdr-sub{margin-top:7px;font-size:.83rem;color:var(--t3)}
+
+/* ─── CARD ─── */
+.card{
+  background:var(--surface);border:1px solid var(--bd);
+  border-radius:var(--r);padding:20px 18px;
+  box-shadow:var(--sh-m);margin-bottom:14px
+}
+.card-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px
+}
+.card-title{font-size:.88rem;font-weight:700}
+.btn-clr{
+  background:none;border:1.5px solid var(--bd2);border-radius:20px;
+  padding:4px 11px;font-family:'Sarabun',sans-serif;
+  font-size:.7rem;color:var(--t3);cursor:pointer;transition:.15s
+}
+.btn-clr:hover{border-color:var(--cl);color:var(--cl)}
+
+/* ─── SECTION ─── */
+.fs{margin-bottom:16px}
+.fs:last-of-type{margin-bottom:0}
+.fs-lbl{
+  font-size:.65rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--t3);
+  display:flex;align-items:center;gap:8px;margin-bottom:8px
+}
+.fs-lbl::after{content:'';flex:1;height:1px;background:var(--bd2)}
+
+/* ─── PILLS ─── */
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  cursor:pointer;border:1.5px solid var(--bd2);background:var(--surface);
+  border-radius:24px;padding:6px 13px;
+  font-family:'Sarabun',sans-serif;font-size:.78rem;font-weight:500;
+  color:var(--t2);transition:all .15s ease;user-select:none;white-space:nowrap
+}
+.pill:hover{border-color:var(--taupe);color:var(--t1);background:var(--bg2)}
+.pill.ap{background:#2D2926;border-color:#2D2926;color:#fff}
+.pill.ac{background:var(--sage);border-color:var(--sage);color:#fff}
+.pill.ar{background:var(--cream);border-color:var(--cream);color:var(--t1)}
+.pill.as{background:var(--sky);border-color:var(--sky);color:#fff}
+
+/* ─── DISTANCE SLIDER ─── */
+.dist-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.dist-val{font-family:'Inter',sans-serif;font-size:1.15rem;font-weight:800;color:var(--t1)}
+.dist-val small{font-size:.72rem;font-weight:500;color:var(--t3);margin-left:2px}
+.dist-ref{font-size:.68rem;color:var(--t3)}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:4px;
+  border-radius:4px;outline:none;cursor:pointer;
+  background:linear-gradient(to right,var(--t1) 0%,var(--t1) var(--p,30%),var(--bd) var(--p,30%),var(--bd) 100%)
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;
+  background:var(--surface);border:2.5px solid var(--t1);
+  border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.15);
+  cursor:pointer;transition:transform .15s
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.dist-marks{
+  display:flex;justify-content:space-between;
+  font-size:.62rem;color:var(--t3);font-family:'Inter',sans-serif;margin-top:5px
+}
+
+/* ─── TIME PRESETS ─── */
+.tps{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
+.tps::-webkit-scrollbar{height:3px}
+.tps::-webkit-scrollbar-track{background:transparent}
+.tps::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+.tp{
+  flex-shrink:0;cursor:pointer;
+  border:1.5px solid var(--bd2);background:var(--surface);
+  border-radius:var(--r-sm);padding:8px 11px;text-align:center;
+  font-family:'Sarabun',sans-serif;transition:all .15s;min-width:68px
+}
+.tp:hover{border-color:var(--rose);background:rgba(196,144,138,.08)}
+.tp.act{background:var(--rose);border-color:var(--rose)}
+.tp .tpn{font-size:.78rem;font-weight:700;color:var(--t1);display:block}
+.tp .tph{font-size:.62rem;color:var(--t3);display:block;margin-top:1px;font-family:'Inter',sans-serif}
+.tp.act .tpn,.tp.act .tph{color:#fff}
+.time-cust{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg2);border:1px solid var(--bd);
+  border-radius:var(--r-sm);padding:9px 14px
+}
+.time-cust label{font-size:.7rem;color:var(--t3);min-width:38px;font-weight:600}
+.time-cust input[type=time]{
+  border:none;background:transparent;outline:none;
+  font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;
+  color:var(--t1);cursor:pointer
+}
+.tc-sep{color:var(--t3);font-size:.85rem}
+
+/* ─── BOTTOM BAR ─── */
+.bot-bar{display:flex;align-items:stretch;gap:8px;margin-top:16px}
+.match-badge{
+  flex:1;background:var(--bg2);border:1px solid var(--bd);
+  border-radius:var(--r-sm);padding:10px 14px;
+  font-size:.8rem;color:var(--t2);line-height:1.4
+}
+.match-badge strong{color:var(--t1);font-weight:800;font-size:.95rem}
+.match-badge.warn{background:rgba(184,80,80,.05);border-color:rgba(184,80,80,.2);color:var(--cl)}
+.btn-rnd,.btn-top{
+  flex-shrink:0;border:none;border-radius:var(--r-sm);cursor:pointer;
+  padding:10px 18px;font-family:'Sarabun',sans-serif;
+  font-size:.85rem;font-weight:700;transition:all .18s;white-space:nowrap
+}
+.btn-top{
+  background:var(--t1);color:#fff;
+  box-shadow:0 3px 12px rgba(0,0,0,.18)
+}
+.btn-top:hover{background:#333;transform:translateY(-1px);box-shadow:0 5px 16px rgba(0,0,0,.22)}
+.btn-rnd{
+  background:var(--sage);color:#fff;
+  box-shadow:0 3px 12px rgba(127,168,128,.3)
+}
+.btn-rnd:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-top:disabled,.btn-rnd:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ─── RESULTS HEADER ─── */
+.res-hdr{
+  display:none;justify-content:space-between;align-items:center;
+  margin:22px 0 12px
+}
+.res-hdr h2{font-size:.95rem;font-weight:800}
+.res-note{font-size:.7rem;color:var(--t3);display:flex;align-items:center;gap:4px}
+
+/* ─── RESTAURANT CARD ─── */
+.rcard{
+  background:var(--surface);border:1px solid var(--bd);
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--sh-s);margin-bottom:12px;
+  transition:transform .2s,box-shadow .2s;
+  animation:slideUp .4s ease both
+}
+.rcard:hover{transform:translateY(-3px);box-shadow:var(--sh-m)}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.rcard.picked{
+  border-color:var(--sage);
+  box-shadow:0 0 0 2px rgba(127,168,128,.28),var(--sh-m);
+  animation:pickPop .5s cubic-bezier(.34,1.56,.64,1) both
+}
+@keyframes pickPop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
+
+/* Photo */
+.rc-photo{position:relative;height:175px;overflow:hidden;background:var(--bg2)}
+.rc-photo img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;transition:transform .4s ease
+}
+.rcard:hover .rc-photo img{transform:scale(1.05)}
+.rc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,14,8,.42) 0%,transparent 55%)
+}
+.rank-badge{
+  position:absolute;top:10px;left:10px;z-index:2;
+  border-radius:8px;padding:4px 10px;
+  font-family:'Inter',sans-serif;font-size:.68rem;font-weight:800;
+  box-shadow:0 2px 8px rgba(0,0,0,.18)
+}
+.rb1{background:#FEF3C7;color:#92400E}
+.rb2{background:#F3F4F6;color:#374151}
+.rb3{background:#FFF7ED;color:#9A3412}
+.rbn{background:rgba(255,255,255,.92);color:#6B7280}
+.status-badge{
+  position:absolute;bottom:10px;right:10px;z-index:2;
+  border-radius:20px;padding:4px 10px;
+  font-size:.68rem;font-weight:700;
+  backdrop-filter:blur(10px)
+}
+.s-open{background:rgba(90,148,104,.88);color:#fff}
+.s-clos{background:rgba(184,80,80,.88);color:#fff}
+.photo-note{
+  position:absolute;bottom:10px;left:10px;z-index:2;
+  font-size:.58rem;color:rgba(255,255,255,.55)
+}
+
+/* Card body */
+.rc-body{padding:14px 16px 16px}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.rc-names{flex:1;min-width:0}
+.rc-food{font-size:1rem;font-weight:800;color:var(--t1);line-height:1.25}
+.rc-shop{font-size:.74rem;color:var(--t3);margin-top:3px}
+.rc-rating{flex-shrink:0;text-align:right;margin-left:10px}
+.stars{display:flex;gap:1px;justify-content:flex-end}
+.s{font-size:.7rem}
+.sf{color:var(--star)}.sh{color:var(--star)}.se{color:#DDD}
+.rval{
+  font-family:'Inter',sans-serif;font-size:.9rem;
+  font-weight:800;color:var(--t1);margin-top:3px
+}
+.rcnt{font-size:.62rem;color:var(--t3)}
+
+/* Meta chips */
+.rc-meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.chip{
+  display:flex;align-items:center;gap:4px;
+  font-size:.7rem;border-radius:7px;padding:3px 8px;font-weight:500
+}
+.cd{background:rgba(127,170,190,.11);color:var(--sky);border:1px solid rgba(127,170,190,.25)}
+.cp{background:rgba(192,144,64,.1);color:var(--gold);border:1px solid rgba(192,144,64,.25)}
+.ct{background:rgba(196,144,138,.1);color:var(--rose);border:1px solid rgba(196,144,138,.25)}
+.cc{background:rgba(127,168,128,.1);color:var(--sage);border:1px solid rgba(127,168,128,.25)}
+
+/* Tags */
+.rc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:11px}
+.rtag{font-size:.66rem;color:var(--t3);background:var(--bg2);border-radius:5px;padding:2px 7px}
+
+/* Maps button */
+.btn-gm{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;padding:10px;
+  background:var(--bg2);border:1.5px solid var(--bd);
+  border-radius:var(--r-sm);text-decoration:none;
+  font-family:'Sarabun',sans-serif;font-size:.84rem;
+  font-weight:700;color:var(--t1);cursor:pointer;transition:all .15s
+}
+.btn-gm:hover{background:var(--bd);border-color:#C5BDB0}
+.gm-ico{width:16px;height:16px;flex-shrink:0}
+
+/* Empty */
+.empty-box{
+  display:none;background:var(--surface);border:1px solid var(--bd);
+  border-radius:var(--r);padding:44px 24px;text-align:center;box-shadow:var(--sh-s)
+}
+.empty-box.show{display:block}
+
+/* Footer */
+.foot{text-align:center;font-size:.68rem;color:var(--t3);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-loc">
+    <span class="loc-dot"></span>
+    Empire Tower · ช่องนนทรี · BKK
+  </div>
+  <h1>เที่ยงนี้<em>กินอะไรดี</em></h1>
+  <p class="hdr-sub">ค้นหาร้านแถวนี้ · เรียงตามดาวรีวิว · กรองตามเวลาและระยะทาง</p>
+</header>
+
+<!-- FILTER CARD -->
+<div class="card">
+  <div class="card-head">
+    <span class="card-title">🎯 เลือก Condition ก่อนค้นหา</span>
+    <button class="btn-clr" onclick="clearAll()">✕ ล้างทั้งหมด</button>
+  </div>
+
+  <!-- Distance -->
+  <div class="fs">
+    <div class="fs-lbl">📍 ระยะทางจาก Empire Tower</div>
+    <div class="dist-row">
+      <div class="dist-val" id="distVal">2.0 <small>km</small></div>
+      <div class="dist-ref">จุดอ้างอิง: Empire Tower, Sathorn</div>
+    </div>
+    <input type="range" id="distSlider" min="0.5" max="5" step="0.5" value="2"
+      oninput="onDist(this.value)"/>
+    <div class="dist-marks">
+      <span>0.5</span><span>1</span><span>1.5</span><span>2</span>
+      <span>2.5</span><span>3</span><span>3.5</span><span>4</span><span>4.5</span><span>5 km</span>
+    </div>
+  </div>
+
+  <!-- Time -->
+  <div class="fs">
+    <div class="fs-lbl">⏰ เวลาที่จะไปกิน</div>
+    <div class="tps" id="tpsRow">
+      <div class="tp" data-s="07:00" data-e="10:00" onclick="setTp(this)">
+        <span class="tpn">🌅 เช้า</span><span class="tph">07–10</span>
+      </div>
+      <div class="tp act" data-s="11:00" data-e="14:00" onclick="setTp(this)">
+        <span class="tpn">🍜 Lunch</span><span class="tph">11–14</span>
+      </div>
+      <div class="tp" data-s="14:00" data-e="17:00" onclick="setTp(this)">
+        <span class="tpn">☀️ บ่าย</span><span class="tph">14–17</span>
+      </div>
+      <div class="tp" data-s="17:00" data-e="21:00" onclick="setTp(this)">
+        <span class="tpn">🌆 เย็น</span><span class="tph">17–21</span>
+      </div>
+      <div class="tp" data-s="20:00" data-e="24:00" onclick="setTp(this)">
+        <span class="tpn">🌙 ดึก</span><span class="tph">20–24</span>
+      </div>
+      <div class="tp" data-s="06:00" data-e="24:00" onclick="setTp(this)">
+        <span class="tpn">🔄 ทั้งวัน</span><span class="tph">All Day</span>
+      </div>
+    </div>
+    <div class="time-cust">
+      <label>เริ่ม</label>
+      <input type="time" id="tS" value="11:00" onchange="onTime()"/>
+      <span class="tc-sep">—</span>
+      <label>ถึง</label>
+      <input type="time" id="tE" value="14:00" onchange="onTime()"/>
+    </div>
+  </div>
+
+  <!-- Protein -->
+  <div class="fs">
+    <div class="fs-lbl">🥩 โปรตีนหลัก</div>
+    <div class="pills">
+      <div class="pill" data-g="p" data-v="หมู" onclick="tp(this)">🐷 หมู</div>
+      <div class="pill" data-g="p" data-v="ไก่" onclick="tp(this)">🐔 ไก่</div>
+      <div class="pill" data-g="p" data-v="ปลา" onclick="tp(this)">🐟 ปลา</div>
+      <div class="pill" data-g="p" data-v="ทะเล" onclick="tp(this)">🦐 ทะเล</div>
+      <div class="pill" data-g="p" data-v="ไข่" onclick="tp(this)">🥚 ไข่</div>
+      <div class="pill" data-g="p" data-v="ผัก" onclick="tp(this)">🥬 ผัก/Veg</div>
+    </div>
+  </div>
+
+  <!-- Cuisine -->
+  <div class="fs">
+    <div class="fs-lbl">🍽️ ประเภทอาหาร</div>
+    <div class="pills">
+      <div class="pill" data-g="c" data-v="ไทย" onclick="tp(this)">🇹🇭 ไทย</div>
+      <div class="pill" data-g="c" data-v="ญี่ปุ่น" onclick="tp(this)">🇯🇵 ญี่ปุ่น</div>
+      <div class="pill" data-g="c" data-v="อีสาน" onclick="tp(this)">🌶️ อีสาน</div>
+      <div class="pill" data-g="c" data-v="มุสลิม" onclick="tp(this)">☪️ ฮาลาล</div>
+      <div class="pill" data-g="c" data-v="ฟาสต์ฟู้ด" onclick="tp(this)">🍔 Fast Food</div>
+      <div class="pill" data-g="c" data-v="อิตาเลียน" onclick="tp(this)">🇮🇹 อิตาเลียน</div>
+      <div class="pill" data-g="c" data-v="Healthy" onclick="tp(this)">🥗 Healthy</div>
+    </div>
+  </div>
+
+  <!-- Price -->
+  <div class="fs">
+    <div class="fs-lbl">💰 งบประมาณ</div>
+    <div class="pills">
+      <div class="pill" data-g="r" data-v="ถูก" onclick="tp(this)">💚 ≤80฿</div>
+      <div class="pill" data-g="r" data-v="กลาง" onclick="tp(this)">💛 80–200฿</div>
+      <div class="pill" data-g="r" data-v="แพง" onclick="tp(this)">🔴 200฿+</div>
+    </div>
+  </div>
+
+  <!-- Style -->
+  <div class="fs">
+    <div class="fs-lbl">🍳 ลักษณะอาหาร</div>
+    <div class="pills">
+      <div class="pill" data-g="s" data-v="ข้าว" onclick="tp(this)">🍚 ข้าว</div>
+      <div class="pill" data-g="s" data-v="เส้น" onclick="tp(this)">🍜 เส้น</div>
+      <div class="pill" data-g="s" data-v="น้ำแกง" onclick="tp(this)">🥣 น้ำแกง</div>
+      <div class="pill" data-g="s" data-v="ปิ้งย่าง" onclick="tp(this)">🔥 ปิ้งย่าง</div>
+      <div class="pill" data-g="s" data-v="สลัด" onclick="tp(this)">🥗 สลัด/Bowl</div>
+    </div>
+  </div>
+
+  <!-- Action bar -->
+  <div class="bot-bar">
+    <div class="match-badge" id="mb">เมนูตรงกัน <strong id="mn">20</strong> ร้าน</div>
+    <button class="btn-rnd" id="bRnd" onclick="doRand()">🎲 สุ่ม</button>
+    <button class="btn-top" id="bTop" onclick="doTop()">🏆 Top 5</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="res-hdr" id="resHdr">
+  <h2 id="resTitle">🏆 Top 5 แนะนำ</h2>
+  <span class="res-note">⭐ เรียงตามดาวรีวิว</span>
+</div>
+<div id="resList"></div>
+<div class="empty-box" id="emptyBox">
+  <div style="font-size:44px;margin-bottom:10px">😅</div>
+  <div style="font-size:1rem;font-weight:700;margin-bottom:6px">ไม่มีร้านที่ตรงกัน</div>
+  <div style="font-size:.82rem;color:var(--t3)">ลองขยายระยะทาง หรือปรับ filter ใหม่นะ</div>
+</div>
+
+<p class="foot">🗺️ ข้อมูลร้านอาหารแถวช่องนนทรี–สาทร · ภาพประกอบ: Unsplash (representative)</p>
+</div>
+
+<script>
+/* ══════════════ DATA ══════════════ */
+const DATA = [
+  {
+    emoji:'🍜', food:'ก๋วยเตี๋ยวเรือ', shop:'ก๋วยเตี๋ยวเรือ เจ้เล็ก',
+    addr:'ซ.ช่องนนทรี 14 ถ.นราธิวาสราชนครินทร์',
+    price:'~50–70 ฿', oH:9, cH:17, rating:4.5, rev:312, dist:0.6,
+    maps:'https://www.google.com/maps/search/ก๋วยเตี๋ยวเรือ+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['หมู','ปลา'],c:'ไทย',r:'ถูก',s:['เส้น','น้ำแกง']}
+  },
+  {
+    emoji:'🍗', food:'ข้าวมันไก่', shop:'ข้าวมันไก่ประตูน้ำ สาขาสาทร',
+    addr:'ถ.นราธิวาสราชนครินทร์ ใกล้ BTS ช่องนนทรี',
+    price:'~60–90 ฿', oH:7, cH:15, rating:4.6, rev:587, dist:0.4,
+    maps:'https://www.google.com/maps/search/ข้าวมันไก่+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ไก่'],c:'ไทย',r:'ถูก',s:['ข้าว']}
+  },
+  {
+    emoji:'🦆', food:'ข้าวหน้าเป็ดพะโล้', shop:'เป็ดพะโล้เจ้าเก่า ตลาดช่องนนทรี',
+    addr:'ตลาดช่องนนทรี ถ.ช่องนนทรี',
+    price:'~60–80 ฿', oH:9, cH:15, rating:4.3, rev:224, dist:0.5,
+    maps:'https://www.google.com/maps/search/ข้าวหน้าเป็ด+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['หมู','ไข่'],c:'ไทย',r:'ถูก',s:['ข้าว']}
+  },
+  {
+    emoji:'🌶️', food:'ส้มตำ + ไก่ย่าง', shop:'ส้มตำนัว แจ่วฮ้อน',
+    addr:'ซ.สาทร 11 ถ.สาทรใต้',
+    price:'~80–120 ฿', oH:10, cH:21, rating:4.7, rev:891, dist:1.2,
+    maps:'https://www.google.com/maps/search/ส้มตำ+ไก่ย่าง+สาทร+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1562802378-063ec186a863?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ไก่','ผัก'],c:'อีสาน',r:'กลาง',s:['สลัด']}
+  },
+  {
+    emoji:'🍝', food:'ผัดไทยกุ้งสด', shop:'ผัดไทยไฟแดง สาขาสาทร',
+    addr:'ถ.สาทรเหนือ ใกล้ Silom Complex',
+    price:'~80–120 ฿', oH:11, cH:22, rating:4.5, rev:664, dist:1.8,
+    maps:'https://www.google.com/maps/search/ผัดไทย+สาทร+สีลม+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ทะเล','หมู','ผัก'],c:'ไทย',r:'กลาง',s:['เส้น']}
+  },
+  {
+    emoji:'🍛', food:'ข้าวแกงกะหรี่ CoCo', shop:'CoCo Ichibanya Silom',
+    addr:'Silom Complex ชั้น G ถ.สีลม',
+    price:'~150–300 ฿', oH:11, cH:22, rating:4.2, rev:1240, dist:2.1,
+    maps:'https://www.google.com/maps/search/CoCo+Ichibanya+สีลม+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['หมู','ไก่','ทะเล'],c:'ญี่ปุ่น',r:'แพง',s:['ข้าว','น้ำแกง']}
+  },
+  {
+    emoji:'🥩', food:'ราดหน้าทะเล', shop:'ราดหน้าเจ้าดัง ช่องนนทรี',
+    addr:'ตลาดช่องนนทรี ถ.ช่องนนทรี',
+    price:'~60–90 ฿', oH:10, cH:16, rating:4.4, rev:198, dist:0.5,
+    maps:'https://www.google.com/maps/search/ราดหน้า+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1551326844-4df70f2d0094?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ทะเล','หมู','ไก่'],c:'ไทย',r:'ถูก',s:['เส้น']}
+  },
+  {
+    emoji:'🍱', food:'ข้าวกล่อง Bento Yayoi', shop:'Yayoi สาขา Silom',
+    addr:'Silom Complex ชั้น G',
+    price:'~150–250 ฿', oH:10, cH:21, rating:4.0, rev:822, dist:2.0,
+    maps:'https://www.google.com/maps/search/Yayoi+สีลม+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1547592180-85f173990554?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ปลา','หมู','ไก่'],c:'ญี่ปุ่น',r:'กลาง',s:['ข้าว']}
+  },
+  {
+    emoji:'🥣', food:'ข้าวต้มปลา', shop:'ข้าวต้มเจ้เนียร',
+    addr:'ซ.ช่องนนทรี 12 ถ.นราธิวาสราชนครินทร์',
+    price:'~50–80 ฿', oH:6, cH:14, rating:4.3, rev:145, dist:0.7,
+    maps:'https://www.google.com/maps/search/ข้าวต้ม+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700&h=350&fit=crop&auto=format&sat=-20',
+    tags:{p:['ปลา','ทะเล','หมู'],c:'ไทย',r:'ถูก',s:['น้ำแกง','ข้าว']}
+  },
+  {
+    emoji:'🍖', food:'หมูกะทะบุฟเฟ่ต์', shop:'Moo Gang Kaew สาทร',
+    addr:'ถ.สาทรเหนือ ซ.7',
+    price:'~239–299 ฿/คน', oH:11, cH:23, rating:4.1, rev:456, dist:1.5,
+    maps:'https://www.google.com/maps/search/หมูกะทะ+สาทร+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['หมู'],c:'ไทย',r:'แพง',s:['ปิ้งย่าง']}
+  },
+  {
+    emoji:'🍣', food:'ซูชิ / ข้าวหน้าปลาดิบ', shop:'Sushi Hana Express Silom',
+    addr:'Silom Complex B1 ถ.สีลม',
+    price:'~120–280 ฿', oH:10, cH:21, rating:3.9, rev:389, dist:2.0,
+    maps:'https://www.google.com/maps/search/ซูชิ+สีลม+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ปลา','ทะเล'],c:'ญี่ปุ่น',r:'กลาง',s:['สลัด']}
+  },
+  {
+    emoji:'🫕', food:'แกงเขียวหวานไก่', shop:'ร้านข้าวแกงไทย เจ้าเก่า',
+    addr:'ซ.ช่องนนทรี 5 ถ.ช่องนนทรี',
+    price:'~50–80 ฿', oH:7, cH:14, rating:4.5, rev:267, dist:0.8,
+    maps:'https://www.google.com/maps/search/ข้าวแกง+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ไก่','หมู','ผัก'],c:'ไทย',r:'ถูก',s:['น้ำแกง','ข้าว']}
+  },
+  {
+    emoji:'🌮', food:"เบอร์เกอร์ McDonald's", shop:"McDonald's BTS ช่องนนทรี",
+    addr:'สถานี BTS ช่องนนทรี ชั้น 1',
+    price:'~89–250 ฿', oH:8, cH:22, rating:3.8, rev:2140, dist:0.3,
+    maps:"https://www.google.com/maps/search/McDonalds+ช่องนนทรี+BTS",
+    photo:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ไก่','หมู'],c:'ฟาสต์ฟู้ด',r:'กลาง',s:['ข้าว']}
+  },
+  {
+    emoji:'🥗', food:'Salad Bowl + Smoothie', shop:'Harvest Table Sathorn',
+    addr:'Park Ventures Ecoplex ถ.วิทยุ',
+    price:'~150–220 ฿', oH:8, cH:18, rating:4.4, rev:312, dist:2.5,
+    maps:'https://www.google.com/maps/search/healthy+salad+bowl+สาทร+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ผัก','ไก่'],c:'Healthy',r:'กลาง',s:['สลัด']}
+  },
+  {
+    emoji:'🍜', food:'บะหมี่เกี้ยวหมูแดง', shop:'บะหมี่ฮ่องกงเจ้าเก่า',
+    addr:'ถ.นราธิวาสราชนครินทร์ ใกล้ตลาด',
+    price:'~60–90 ฿', oH:8, cH:15, rating:4.6, rev:441, dist:0.6,
+    maps:'https://www.google.com/maps/search/บะหมี่เกี้ยว+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1555126634-323283e090fa?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['หมู'],c:'ไทย',r:'ถูก',s:['เส้น']}
+  },
+  {
+    emoji:'🥘', food:'ต้มยำกุ้งน้ำข้น', shop:'ครัวไทยสาทร',
+    addr:'ซ.สาทร 1 ถ.สาทรเหนือ',
+    price:'~120–200 ฿', oH:11, cH:22, rating:4.2, rev:178, dist:1.3,
+    maps:'https://www.google.com/maps/search/ต้มยำกุ้ง+สาทร+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ทะเล'],c:'ไทย',r:'กลาง',s:['น้ำแกง']}
+  },
+  {
+    emoji:'🫔', food:'ข้าวหมกไก่ฮาลาล', shop:'ร้านข้าวหมกไก่',
+    addr:'ถ.ช่องนนทรี ใกล้วัดยาน',
+    price:'~70–100 ฿', oH:10, cH:15, rating:4.7, rev:203, dist:0.9,
+    maps:'https://www.google.com/maps/search/ข้าวหมกไก่+ช่องนนทรี+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ไก่'],c:'มุสลิม',r:'กลาง',s:['ข้าว']}
+  },
+  {
+    emoji:'🍕', food:'Pizza + Pasta', shop:'The Pizza Company Silom',
+    addr:'Silom Complex ชั้น 3',
+    price:'~159–450 ฿', oH:10, cH:22, rating:3.8, rev:567, dist:2.1,
+    maps:'https://www.google.com/maps/search/pizza+company+สีลม',
+    photo:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['หมู','ไก่'],c:'อิตาเลียน',r:'แพง',s:['สลัด']}
+  },
+  {
+    emoji:'🍲', food:'ข้าวต้มซีฟู้ด', shop:'เรือนอาหารสาทร',
+    addr:'ซ.สาทร 10/4',
+    price:'~90–150 ฿', oH:10, cH:22, rating:4.3, rev:289, dist:1.4,
+    maps:'https://www.google.com/maps/search/ซีฟู้ด+สาทร+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['ทะเล'],c:'ไทย',r:'กลาง',s:['น้ำแกง','ข้าว']}
+  },
+  {
+    emoji:'🍛', food:'ข้าวผัดกะเพราไข่ดาว', shop:'ร้านกะเพราเจ้าดัง ช่องนนทรี',
+    addr:'ตลาดช่องนนทรี ซ.ช่องนนทรี 3',
+    price:'~55–90 ฿', oH:9, cH:21, rating:4.8, rev:743, dist:0.6,
+    maps:'https://www.google.com/maps/search/กะเพรา+ช่องนนทรี+สาทร+กรุงเทพ',
+    photo:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&h=350&fit=crop&auto=format',
+    tags:{p:['หมู','ไก่','ทะเล','ไข่'],c:'ไทย',r:'ถูก',s:['ข้าว']}
+  }
+];
+
+/* ══════════════ STATE ══════════════ */
+let maxD = 2.0, tS = '11:00', tE = '14:00';
+const AF = { p: new Set(), c: new Set(), r: new Set(), s: new Set() };
+const PC = { p:'ap', c:'ac', r:'ar', s:'as' };
+
+/* ══════════════ FILTER LOGIC ══════════════ */
+const t2m = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+
+function getPool() {
+  const sM = t2m(tS), eM = t2m(tE);
+  return DATA.filter(m => {
+    if (m.dist > maxD) return false;
+    if (m.oH*60 >= eM || m.cH*60 <= sM) return false;
+    if (AF.p.size && !m.tags.p.some(v => AF.p.has(v))) return false;
+    if (AF.c.size && !AF.c.has(m.tags.c)) return false;
+    if (AF.r.size && !AF.r.has(m.tags.r)) return false;
+    if (AF.s.size && !m.tags.s.some(v => AF.s.has(v))) return false;
+    return true;
+  });
+}
+
+function syncMatch() {
+  const n = getPool().length;
+  const mb = document.getElementById('mb');
+  document.getElementById('mn').textContent = n;
+  if (n === 0) {
+    mb.className = 'match-badge warn';
+    mb.innerHTML = '😅 ไม่มีร้านที่ตรงกัน — ลองขยายระยะ';
+  } else {
+    mb.className = 'match-badge';
+    mb.innerHTML = `เมนูตรงกัน <strong id="mn">${n}</strong> ร้าน`;
+  }
+  document.getElementById('bTop').disabled = n === 0;
+  document.getElementById('bRnd').disabled = n === 0;
+}
+
+/* ══════════════ PILL TOGGLE ══════════════ */
+function tp(el) {
+  const g = el.dataset.g, v = el.dataset.v, cls = PC[g];
+  if (AF[g].has(v)) { AF[g].delete(v); el.classList.remove(cls); }
+  else { AF[g].add(v); el.classList.add(cls); }
+  syncMatch();
+}
+
+/* ══════════════ DISTANCE ══════════════ */
+function onDist(v) {
+  maxD = parseFloat(v);
+  document.getElementById('distVal').innerHTML = `${maxD.toFixed(1)} <small>km</small>`;
+  const sl = document.getElementById('distSlider');
+  const p = ((sl.value - sl.min)/(sl.max - sl.min)*100).toFixed(1);
+  sl.style.setProperty('--p', p + '%');
+  syncMatch();
+}
+
+/* ══════════════ TIME ══════════════ */
+function setTp(el) {
+  document.querySelectorAll('.tp').forEach(t => t.classList.remove('act'));
+  el.classList.add('act');
+  tS = el.dataset.s; tE = el.dataset.e;
+  document.getElementById('tS').value = tS;
+  document.getElementById('tE').value = tE;
+  syncMatch();
+}
+function onTime() {
+  tS = document.getElementById('tS').value;
+  tE = document.getElementById('tE').value;
+  document.querySelectorAll('.tp').forEach(t => t.classList.remove('act'));
+  syncMatch();
+}
+
+/* ══════════════ CLEAR ══════════════ */
+function clearAll() {
+  Object.keys(AF).forEach(k => AF[k].clear());
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('ap','ac','ar','as'));
+  maxD = 2.0;
+  const sl = document.getElementById('distSlider');
+  sl.value = 2; sl.style.setProperty('--p','30%');
+  document.getElementById('distVal').innerHTML = '2.0 <small>km</small>';
+  tS = '11:00'; tE = '14:00';
+  document.getElementById('tS').value = '11:00';
+  document.getElementById('tE').value = '14:00';
+  document.querySelectorAll('.tp').forEach((t,i) => t.classList.toggle('act', i===1));
+  syncMatch();
+  document.getElementById('resList').innerHTML = '';
+  document.getElementById('resHdr').style.display = 'none';
+  document.getElementById('emptyBox').classList.remove('show');
+}
+
+/* ══════════════ RENDER STARS ══════════════ */
+function stars(r) {
+  return Array.from({length:5},(_, i) => {
+    const cl = r >= i+1 ? 'sf' : r >= i+.5 ? 'sh' : 'se';
+    return `<span class="s ${cl}">★</span>`;
+  }).join('');
+}
+
+/* ══════════════ OPEN STATUS ══════════════ */
+function openNow(m) {
+  const now = new Date(), mins = now.getHours()*60+now.getMinutes();
+  return mins >= m.oH*60 && mins < m.cH*60;
+}
+
+/* ══════════════ BUILD CARD ══════════════ */
+const rankBdg = (i) => {
+  const lb = ['🥇 อันดับ 1','🥈 อันดับ 2','🥉 อันดับ 3'];
+  const cl = ['rb1','rb2','rb3','rbn'];
+  return `<div class="rank-badge ${cl[Math.min(i,3)]}">${lb[i]||`#${i+1}`}</div>`;
+};
+
+function buildCard(m, idx, picked) {
+  const on = openNow(m);
+  const del = (idx * 0.07).toFixed(2);
+  return `
+<div class="rcard${picked?' picked':''}" style="animation-delay:${del}s">
+  <div class="rc-photo">
+    <img src="${m.photo}" alt="${m.food}" loading="lazy"
+      onerror="this.parentNode.style.background='var(--bg2)';this.style.display='none'"/>
+    <div class="rc-overlay"></div>
+    ${rankBdg(idx)}
+    <div class="status-badge ${on?'s-open':'s-clos'}">${on?'⦿ เปิดอยู่':'✕ ปิดแล้ว'}</div>
+    <div class="photo-note">📷 Unsplash</div>
+  </div>
+  <div class="rc-body">
+    <div class="rc-top">
+      <div class="rc-names">
+        <div class="rc-food">${m.emoji} ${m.food}</div>
+        <div class="rc-shop">🏪 ${m.shop}</div>
+      </div>
+      <div class="rc-rating">
+        <div class="stars">${stars(m.rating)}</div>
+        <div class="rval">${m.rating.toFixed(1)}</div>
+        <div class="rcnt">${m.rev.toLocaleString()} รีวิว</div>
+      </div>
+    </div>
+    <div class="rc-meta">
+      <span class="chip cd">📍 ${m.dist.toFixed(1)} km</span>
+      <span class="chip cp">💰 ${m.price}</span>
+      <span class="chip ct">⏰ ${m.oH}:00 – ${m.cH}:00</span>
+      <span class="chip cc">${m.tags.c}</span>
+    </div>
+    <div class="rc-tags">
+      ${m.tags.p.map(v=>`<span class="rtag">🥩 ${v}</span>`).join('')}
+      ${m.tags.s.map(v=>`<span class="rtag">${v}</span>`).join('')}
+    </div>
+    <a class="btn-gm" href="${m.maps}" target="_blank" rel="noopener">
+      <svg class="gm-ico" viewBox="0 0 24 24">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#4285F4"/>
+        <circle cx="12" cy="9" r="2.5" fill="#fff"/>
+      </svg>
+      ดูแผนที่ Google Maps · ${m.addr.substring(0,28)}
+    </a>
+  </div>
+</div>`;
+}
+
+/* ══════════════ SHOW RESULTS ══════════════ */
+function render(pool, title, picked) {
+  const hdr = document.getElementById('resHdr');
+  const list = document.getElementById('resList');
+  const emp = document.getElementById('emptyBox');
+  if (!pool.length) {
+    hdr.style.display = 'none'; list.innerHTML = ''; emp.classList.add('show'); return;
+  }
+  emp.classList.remove('show');
+  document.getElementById('resTitle').textContent = title;
+  hdr.style.display = 'flex';
+  list.innerHTML = pool.map((m,i) => buildCard(m,i,picked && i===0)).join('');
+  setTimeout(() => hdr.scrollIntoView({behavior:'smooth',block:'start'}), 60);
+}
+
+function doTop() {
+  const pool = getPool().sort((a,b) => b.rating - a.rating).slice(0, 5);
+  render(pool, '🏆 Top 5 แนะนำวันนี้', false);
+}
+function doRand() {
+  const pool = getPool();
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  render([pick], '🎲 เมนูที่สุ่มได้!', true);
+}
+
+/* ══════════════ INIT ══════════════ */
+(function init() {
+  const sl = document.getElementById('distSlider');
+  const p = ((sl.value - sl.min)/(sl.max - sl.min)*100).toFixed(1);
+  sl.style.setProperty('--p', p + '%');
+  syncMatch();
+  doTop(); // show top5 on load
+})();
+</script>
+</body>
+</html>
